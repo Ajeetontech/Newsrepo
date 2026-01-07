@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+{% extends 'testapp/parent.html' %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie List</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+</head>
+<body>
+    {% block child_block %}
+    {% if data %}
+    <table border="3">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Movie Name</th>
+                <th>Release</th>
+                <th>Hero</th>
+                <th>Heroine</th>
+                <th>Director</th>
+                <th>Language</th>
+                <th>Rating</th>
+            </tr>
+        </thead>
+        {% for movie in data %}
+        <tr>
+            <td>{{movie.id}}</td>
+            <td>{{movie.mname}}</td>
+            <td>{{movie.rdate}}</td>
+            <td>{{movie.hero}}</td>
+            <td>{{movie.heroine}}</td>
+            <td>{{movie.director}}</td>
+            <td>{{movie.lang}}</td>
+            <td>{{movie.rating}}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <h1>Records Not Found.....</h1>
+    {% endif %}
+    <a href="{% url 'add' %}" class="btn btn-primary" role="button">Add Movie</a>
+    <a href="{% url 'lst' %}" class="btn btn-primary" role="button">List Movie</a>
+    {% endblock %}
+</body>
+</html>

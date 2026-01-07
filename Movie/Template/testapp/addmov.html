@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+{% extends 'testapp/parent.html' %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Form</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+</head>
+<body>
+    {% block child_block %}
+    <form method="post">
+        {{form.as_p}}
+        {% csrf_token %}
+        <button name="submit">submit</button>
+    </form>
+    <a href="{% url 'add' %}" class="btn btn-primary" role="button">Add Movie</a>
+    <a href="{% url 'lst' %}" class="btn btn-primary" role="button">List Movie</a>
+    {% endblock % }
+</body>
+</html>
